@@ -1,0 +1,144 @@
+# Macro GalaxyMT2
+
+Macro em Python para automatizar o envio de teclas para a janela do **GalaxyMT2** no Windows.
+
+Ao iniciar, o script procura uma janela cujo título contenha `GalaxyMT2`, coloca-a em primeiro plano e executa repetidamente as teclas `1` e `Z`. Também pode manter a tecla `Espaço` pressionada durante a execução.
+
+## Funcionalidades
+
+- Localiza e ativa automaticamente a janela do jogo.
+- Envia continuamente as teclas `1` e `Z`.
+- Permite pausar e retomar a macro.
+- Permite ligar ou desligar o `Espaço` automático.
+- Liberta a tecla `Espaço` ao pausar ou terminar.
+- Verifica se o script foi iniciado com privilégios de Administrador.
+
+## Requisitos
+
+- Windows
+- Python 3.8 ou superior
+- GalaxyMT2 aberto
+- Terminal, PowerShell ou VS Code executado como Administrador
+
+## Instalar o Python no Windows
+
+Se ainda não tens o Python instalado, segue estes passos:
+
+1. Acede ao site oficial: [python.org/downloads](https://www.python.org/downloads/).
+2. Carrega no botão para descarregar o **Python Install Manager**.
+3. Abre o ficheiro transferido e carrega em **Install**.
+4. Quando a instalação terminar, abre o menu Iniciar, escreve `PowerShell` e abre-o.
+5. No PowerShell, executa:
+
+```powershell
+python --version
+```
+
+Na primeira utilização, o Windows pode descarregar automaticamente a versão mais recente do Python. Aceita a instalação e aguarda até terminar. Depois, volta a executar `python --version`. Se aparecer algo semelhante a `Python 3.x.x`, o Python está pronto.
+
+Também podes instalar o **Python Install Manager** através da Microsoft Store: procura por Python, confirma que a aplicação é publicada pela **Python Software Foundation** e carrega em **Instalar**.
+
+> Depois de instalar, fecha e volta a abrir o PowerShell para os novos comandos serem reconhecidos.
+
+## Preparar a macro
+
+Se recebeste os ficheiros dentro de um `.zip`, começa por clicar com o botão direito no ficheiro, escolhe **Extrair Tudo** e abre a pasta extraída.
+
+Dentro dessa pasta:
+
+1. Clica na barra de endereço do Explorador de Ficheiros.
+2. Escreve `powershell` e carrega em Enter.
+3. Instala as dependências com:
+
+
+```powershell
+python -m pip install pydirectinput keyboard pygetwindow
+```
+
+Se o comando `python` não funcionar, experimenta:
+
+```powershell
+py -m pip install pydirectinput keyboard pygetwindow
+```
+
+Só é necessário instalar estas dependências uma vez em cada computador.
+
+## Configuração
+
+As principais opções encontram-se no início do ficheiro `macro.py`:
+
+```python
+WINDOW_PARTIAL_TITLE = "GalaxyMT2"
+MANTER_ESPACO_PRESSIONADO = True
+```
+
+- `WINDOW_PARTIAL_TITLE`: texto utilizado para encontrar a janela do jogo. A comparação não distingue maiúsculas de minúsculas.
+- `MANTER_ESPACO_PRESSIONADO`: define se o `Espaço` começa ligado (`True`) ou desligado (`False`).
+
+## Utilização
+
+1. Abre o GalaxyMT2 e entra no jogo.
+2. Abre a pasta onde extraíste a macro.
+3. Copia o endereço da pasta apresentado na barra do Explorador de Ficheiros.
+4. No menu Iniciar, procura `PowerShell`, clica com o botão direito e escolhe **Executar como administrador**.
+5. Entra na pasta da macro. Escreve `cd`, coloca o endereço copiado entre aspas e carrega em Enter. Por exemplo:
+
+```powershell
+cd "C:\caminho\para\a\pasta\da\macro"
+```
+
+Uma forma simples de obter o caminho correto é copiar o endereço apresentado na barra do Explorador de Ficheiros e colocá-lo entre aspas depois de `cd`.
+
+6. Executa:
+
+```powershell
+python macro.py
+```
+
+Se esse comando não funcionar, utiliza `py macro.py`.
+
+O script ativa a janela encontrada e clica numa posição próxima do canto superior esquerdo da janela para garantir o foco.
+
+## Controlos
+
+| Tecla | Ação |
+|---|---|
+| `-` | Pausar ou retomar a macro |
+| `~` | Ligar ou desligar o `Espaço` automático |
+| `+` | Parar o script |
+
+Os atalhos são detetados globalmente, mesmo quando a janela do jogo está ativa.
+
+## Funcionamento
+
+Enquanto não estiver pausada, a macro executa continuamente:
+
+1. Pressiona `1`.
+2. Pressiona `Z`.
+3. Aguarda brevemente antes de repetir.
+
+Quando o `Espaço` automático está ligado, a tecla permanece pressionada. Ao pausar, desligar essa opção ou terminar o script, o `Espaço` é libertado.
+
+## Resolução de problemas
+
+### O script indica que precisa de ser executado como Administrador
+
+Fecha o terminal e volta a abri-lo através da opção **Executar como administrador**.
+
+### A janela do jogo não é encontrada
+
+Confirma que o jogo está aberto e que o título da janela contém `GalaxyMT2`. Se o título for diferente, altera `WINDOW_PARTIAL_TITLE` no ficheiro `macro.py`.
+
+### As teclas não são enviadas para o jogo
+
+- Confirma que a janela correta ficou ativa.
+- Executa o terminal e o jogo com níveis de permissão compatíveis.
+- Evita mover ou minimizar a janela durante o arranque da macro.
+
+### Um atalho não funciona como esperado
+
+Os símbolos `+` e `~` podem depender da disposição do teclado. Se necessário, troca-os no código por teclas simples, como `F8`, `F9` e `F10`.
+
+## Aviso
+
+Utiliza esta macro de forma responsável. A automatização pode não ser permitida pelas regras do jogo e pode resultar em penalizações na conta. O uso é da responsabilidade do utilizador.
