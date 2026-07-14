@@ -8,6 +8,11 @@ import ctypes
 # ==================== CONFIGURAÇÃO ====================
 WINDOW_PARTIAL_TITLE = "GalaxyMT2"
 MANTER_ESPACO_PRESSIONADO = True  # Estado inicial do Espaço
+TECLA_CAPAS = "1"  # Tecla para puxar capas da bravura
+TECLA_STOP = "+"  # Tecla para parar o script
+TECLA_PAUSE = "-"  # Tecla para pausar/resumir o script
+TECLA_ALTERNAR_ESPACO = "~"  # Tecla para alternar o estado do espaço
+TECLA_APANHAR_DROPS = "z"  # Tecla para apanhar drops
 # ======================================================
 
 def is_admin():
@@ -44,9 +49,9 @@ else:
 print("=" * 50)
 print("Macro Ativa.")
 print("Controles:")
-print("  '-' -> Pausar / Resumir Macro")
-print("  '~' -> Ligar / Desligar Espaço Automático")
-print("  '+' -> Parar Script")
+print(f"  '{TECLA_PAUSE}' -> Pausar / Resumir Macro")
+print(f"  '{TECLA_ALTERNAR_ESPACO}' -> Ligar / Desligar Espaço Automático")
+print(f"  '{TECLA_STOP}' -> Parar Script")
 print("=" * 50)
 
 running = True
@@ -63,13 +68,13 @@ else:
 
 while running:
     # 1. Parar Script (+)
-    if keyboard.is_pressed("+"):
+    if keyboard.is_pressed(TECLA_STOP):
         print("A parar o script...")
         running = False
         break
         
     # 2. Pausar/Resumir Macro (-)
-    if keyboard.is_pressed("-"):
+    if keyboard.is_pressed(TECLA_PAUSE):
         paused = not paused
         if paused:
             print("Macro PAUSADA.")
@@ -82,7 +87,7 @@ while running:
         time.sleep(0.5) # Debounce
 
     # 3. Alternar Espaço Dinamicamente (*)
-    if keyboard.is_pressed("~"):
+    if keyboard.is_pressed(TECLA_ALTERNAR_ESPACO):
         MANTER_ESPACO_PRESSIONADO = not MANTER_ESPACO_PRESSIONADO
         if MANTER_ESPACO_PRESSIONADO:
             print("-> Espaço Alterado para: LIGADO")
@@ -96,8 +101,8 @@ while running:
     # Execução das teclas de ataque
     if not paused:
         try:
-            pydirectinput.press("1")
-            pydirectinput.press("z")
+            pydirectinput.press(TECLA_CAPAS)
+            pydirectinput.press(TECLA_APANHAR_DROPS)
             time.sleep(0.05)
         except Exception as e:
             print(f"Erro ao enviar input: {e}")

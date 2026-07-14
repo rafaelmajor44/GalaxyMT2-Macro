@@ -2,12 +2,13 @@
 
 Macro em Python para automatizar o envio de teclas para a janela do **GalaxyMT2** no Windows.
 
-Ao iniciar, o script procura uma janela cujo título contenha `GalaxyMT2`, coloca-a em primeiro plano e executa repetidamente as teclas `1` e `Z`. Também pode manter a tecla `Espaço` pressionada durante a execução.
+Ao iniciar, o script procura uma janela cujo título contenha `GalaxyMT2`, coloca-a em primeiro plano e executa repetidamente as teclas configuradas para usar Capas da Bravura e apanhar drops. Também pode manter a tecla `Espaço` pressionada durante a execução.
 
 ## Funcionalidades
 
 - Localiza e ativa automaticamente a janela do jogo.
-- Envia continuamente as teclas `1` e `Z`.
+- Envia continuamente as teclas configuradas para usar Capas da Bravura e apanhar drops.
+- Permite configurar todas as teclas no início do ficheiro.
 - Permite pausar e retomar a macro.
 - Permite ligar ou desligar o `Espaço` automático.
 - Liberta a tecla `Espaço` ao pausar ou terminar.
@@ -50,7 +51,6 @@ Dentro dessa pasta:
 2. Escreve `powershell` e carrega em Enter.
 3. Instala as dependências com:
 
-
 ```powershell
 python -m pip install pydirectinput keyboard pygetwindow
 ```
@@ -70,10 +70,26 @@ As principais opções encontram-se no início do ficheiro `macro.py`:
 ```python
 WINDOW_PARTIAL_TITLE = "GalaxyMT2"
 MANTER_ESPACO_PRESSIONADO = True
+TECLA_CAPAS = "1"
+TECLA_STOP = "+"
+TECLA_PAUSE = "-"
+TECLA_ALTERNAR_ESPACO = "~"
+TECLA_APANHAR_DROPS = "z"
 ```
 
 - `WINDOW_PARTIAL_TITLE`: texto utilizado para encontrar a janela do jogo. A comparação não distingue maiúsculas de minúsculas.
 - `MANTER_ESPACO_PRESSIONADO`: define se o `Espaço` começa ligado (`True`) ou desligado (`False`).
+- `TECLA_CAPAS`: tecla utilizada para usar as Capas da Bravura.
+- `TECLA_APANHAR_DROPS`: tecla utilizada para apanhar drops.
+- `TECLA_PAUSE`: tecla que pausa ou retoma a macro.
+- `TECLA_ALTERNAR_ESPACO`: tecla que liga ou desliga o `Espaço` automático.
+- `TECLA_STOP`: tecla que encerra o script.
+
+Para alterar uma tecla, substitui apenas o valor que se encontra entre aspas. Por exemplo, para pausar com `F8`:
+
+```python
+TECLA_PAUSE = "f8"
+```
 
 ## Utilização
 
@@ -99,22 +115,24 @@ Se esse comando não funcionar, utiliza `py macro.py`.
 
 O script ativa a janela encontrada e clica numa posição próxima do canto superior esquerdo da janela para garantir o foco.
 
-## Controlos
+## Controlos predefinidos
 
-| Tecla | Ação |
-|---|---|
-| `-` | Pausar ou retomar a macro |
-| `~` | Ligar ou desligar o `Espaço` automático |
-| `+` | Parar o script |
+| Tecla | Ação | Opção de configuração |
+|---|---|---|
+| `1` | Usar Capas da Bravura | `TECLA_CAPAS` |
+| `Z` | Apanhar drops | `TECLA_APANHAR_DROPS` |
+| `-` | Pausar ou retomar a macro | `TECLA_PAUSE` |
+| `~` | Ligar ou desligar o `Espaço` automático | `TECLA_ALTERNAR_ESPACO` |
+| `+` | Parar o script | `TECLA_STOP` |
 
-Os atalhos são detetados globalmente, mesmo quando a janela do jogo está ativa.
+As teclas podem ser alteradas na secção de configuração do `macro.py`. Os atalhos de controlo são detetados globalmente, mesmo quando a janela do jogo está ativa.
 
 ## Funcionamento
 
 Enquanto não estiver pausada, a macro executa continuamente:
 
-1. Pressiona `1`.
-2. Pressiona `Z`.
+1. Pressiona a tecla definida em `TECLA_CAPAS`.
+2. Pressiona a tecla definida em `TECLA_APANHAR_DROPS`.
 3. Aguarda brevemente antes de repetir.
 
 Quando o `Espaço` automático está ligado, a tecla permanece pressionada. Ao pausar, desligar essa opção ou terminar o script, o `Espaço` é libertado.
@@ -137,7 +155,7 @@ Confirma que o jogo está aberto e que o título da janela contém `GalaxyMT2`. 
 
 ### Um atalho não funciona como esperado
 
-Os símbolos `+` e `~` podem depender da disposição do teclado. Se necessário, troca-os no código por teclas simples, como `F8`, `F9` e `F10`.
+Os símbolos `+` e `~` podem depender da disposição do teclado. Se necessário, altera `TECLA_STOP` e `TECLA_ALTERNAR_ESPACO` para teclas simples, como `f8`, `f9` ou `f10`.
 
 ## Aviso
 
